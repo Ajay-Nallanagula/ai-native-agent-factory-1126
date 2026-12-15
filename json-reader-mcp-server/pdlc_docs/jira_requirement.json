@@ -1,0 +1,162 @@
+{
+  "items": [
+    {
+      "key": "PROD-101",
+      "type": "Story",
+      "title": "Products Catalog - Design Mockups",
+      "summary": "As an Admin, I want to create, read, update, and delete (CRUD) products and categories in the back-office so that the catalog stays current.",
+      "status": "To Do",
+      "priority": "High",
+      "assignee": "ajay.nallanagula@company.com",
+      "reporter": "jane.doe@company.com",
+      "storyPoints": 8,
+      "sprint": "Sprint 1",
+      "epicLink": "PROD-100",
+      "labels": ["frontend", "admin-panel", "catalog-management"],
+      "figma_link": "https://www.figma.com/design/zac0kH0LrNkVEoDUbyROcG/Products-Catalog?node-id=3-2&t=hTAG3dq59H1ziAwW-0",
+      "figma_image": "images/PROD-101.jpg",
+      "acceptanceCriteria": [
+        {
+          "id": "AC-1",
+          "description": "Admin can add new products with Name, SKU, Description, Price, Stock Quantity, and Categories."
+        },
+        {
+          "id": "AC-2",
+          "description": "Admin can upload multiple high-resolution images per product."
+        },
+        {
+          "id": "AC-3",
+          "description": "System validates unique SKUs and prevents negative pricing."
+        },
+        {
+          "id": "AC-4",
+          "description": "Admin can soft-delete or archive products without breaking historical order data."
+        }
+      ],
+      "attachments": [
+        {
+          "type": "Figma",
+          "url": "https://www.figma.com/design/zac0kH0LrNkVEoDUbyROcG/Products-Catalog?node-id=3-2&t=hTAG3dq59H1ziAwW-0",
+          "title": "Products Catalog - Design Mockups"
+        }
+      ]
+    },
+    {
+      "key": "PROD-102",
+      "type": "Story",
+      "title": "Product Listing Page",
+      "summary": "As a Customer, I want to browse products in a responsive grid view with pagination or infinite scroll so that I can view available merchandise.",
+      "status": "To Do",
+      "priority": "High",
+      "assignee": "ajay.nallanagula@company.com",
+      "reporter": "jane.doe@company.com",
+      "storyPoints": 5,
+      "sprint": "Sprint 1",
+      "epicLink": "PROD-100",
+      "figma_link": "https://www.figma.com/design/zac0kH0LrNkVEoDUbyROcG/Products-Catalog?node-id=3-14&t=hTAG3dq59H1ziAwW-0",
+      "figma_image": "images/PROD-102.jpeg",
+      "labels": ["frontend", "PLP", "catalog-management", "responsive"],
+      "acceptanceCriteria": [
+        {
+          "id": "AC-1",
+          "description": "Products display image, title, price, discount badge (if applicable), and ratings."
+        },
+        {
+          "id": "AC-2",
+          "description": "Grid layout is fully responsive (mobile, tablet, desktop)."
+        },
+        {
+          "id": "AC-3",
+          "description": "Supports lazy loading or pagination (e.g., 24 products per page)."
+        },
+        {
+          "id": "AC-4",
+          "description": "Out-of-stock items are visually dimmed with an \"Out of Stock\" badge."
+        }
+      ],
+      "attachments": [
+        {
+          "type": "Figma",
+          "url": "https://www.figma.com/design/zac0kH0LrNkVEoDUbyROcG/Products-Catalog?node-id=13-2&t=4aPlWwbnWJPNrx3z-0",
+          "title": "Product Listing Page (PLP) - Grid View"
+        }
+      ]
+    },
+    {
+      "key": "PROD-103",
+      "summary": "User Registration Form",
+      "type": "Story",
+      "description": "Add a simple, self-contained user registration form. The form collects Full Name, Email, Password and Confirm Password, and creates a new user account on submit. No multi-step flow, no social-login, no file upload, no admin-side functionality. The only data interaction is a single POST to create the account; no other screens or entities are involved. See images/PROD-103.jpeg for the visual design (default, error and success states are shown in the same frame as separate labelled sections).",
+      "acceptanceCriteria": [
+        {
+          "id": "AC-1",
+          "description": "User can enter Full Name (required, text, 1-100 characters), Email (required, valid email format), Password (required, minimum 8 characters, at least one number and one special character) and Confirm Password (required, must match Password), and submit the form to create an account."
+        },
+        {
+          "id": "AC-2",
+          "description": "If Email is not a valid email format, an inline error 'Enter a valid email address' is shown under the Email field and the form cannot be submitted."
+        },
+        {
+          "id": "AC-3",
+          "description": "If Password does not meet the strength rule (minimum 8 characters, at least one number, at least one special character) an inline error 'Password must be at least 8 characters and include a number and a special character' is shown under the Password field. If Confirm Password does not match Password, an inline error 'Passwords do not match' is shown under Confirm Password. The form cannot be submitted while either error is present."
+        },
+        {
+          "id": "AC-4",
+          "description": "While the form is submitting, the Submit button shows a loading state and is disabled to prevent double submission. On success, the user sees a success confirmation message in place of the form. On failure (for example, email already registered), the user sees a non-field banner error above the form and all entered field values except the two password fields are preserved."
+        },
+        {
+          "id": "AC-5",
+          "description": "All form fields have associated visible labels, the Submit button is reachable and operable via keyboard alone, and validation errors are announced to assistive technology when they appear."
+        }
+      ],
+      "attachments": [],
+      "figma_image": "images/PROD-101.jpg",
+      "status": "To Do",
+      "priority": "High",
+      "assignee": "ajay.nallanagula@company.com",
+      "reporter": "jane.doe@company.com",
+      "storyPoints": 8,
+      "sprint": "Sprint 1",
+      "epicLink": "PROD-100",
+      "labels": ["registration", "auth", "frontend"]
+    },
+    {
+      "key": "PROD-104",
+      "summary": "Newsletter Signup Widget",
+      "type": "Story",
+      "description": "Add a single, self-contained newsletter signup widget for embedding on marketing pages. The widget has exactly one input (email address) and one action (Subscribe). It performs one data interaction: submitting the email to a subscribe endpoint. No navigation, no authentication, no multi-step flow, no other entities or pages are involved. See images/PROD-104.jpeg for the visual design, which shows four labelled states in one frame: Default, Error (invalid email / already subscribed), Loading (submitting) and Success (subscribed).",
+      "acceptanceCriteria": [
+        {
+          "id": "AC-1",
+          "description": "Visitor can enter an email address into a single labelled input field and click the 'Subscribe' button to submit it."
+        },
+        {
+          "id": "AC-2",
+          "description": "If the entered value is not a valid email format, an inline error 'Enter a valid email address' is shown directly under the input, and the Subscribe action is blocked until corrected."
+        },
+        {
+          "id": "AC-3",
+          "description": "While the submission is in progress, the Subscribe button shows a loading state and is disabled, preventing duplicate submissions."
+        },
+        {
+          "id": "AC-4",
+          "description": "On success, the input and button are replaced with a success message: 'Thanks for subscribing!'. On failure (for example, the email is already subscribed, or the request fails), a banner error message is shown above the input ('This email is already subscribed.' or 'Something went wrong. Please try again.' respectively), and the previously entered email remains populated so the visitor can correct or retry."
+        },
+        {
+          "id": "AC-5",
+          "description": "The email input has a visible, programmatically associated label ('Email address'). Validation and submission error messages are exposed to assistive technology (for example via aria-live or aria-describedby) at the moment they appear, and the Subscribe button is operable via keyboard alone."
+        }
+      ],
+      "attachments": [],
+      "figma_image": null,
+      "assignee": null,
+      "reporter": null,
+      "status": "To Do",
+      "sprint": null,
+      "storyPoints": 1,
+      "priority": "Low",
+      "labels": ["newsletter", "marketing", "frontend"],
+      "epicLink": null
+    }
+  ]
+}

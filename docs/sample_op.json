@@ -1,0 +1,304 @@
+
+{
+  "ticketKey": "PROD-101",
+  "componentName": "ProductsCatalog",
+  "status": "design_review_changes_requested_unresolved",
+  "pipeline": {
+    "stagesExecuted": [
+      {
+        "phase": "Phase 1 - Requirements",
+        "agent": "requirements_agent",
+        "invocation": 1,
+        "outcome": "Requirements retrieved"
+      },
+      {
+        "phase": "Phase 2 - Design Architect",
+        "agent": "designhard_architect",
+        "invocation": 1,
+        "outcome": "ready_for_design_review_partial"
+      },
+      {
+        "phase": "Phase 3 - Design Review",
+        "agent": "design_review",
+        "invocation": 1,
+        "outcome": "changes_requested"
+      },
+      {
+        "phase": "Phase 2 - Design Architect",
+        "agent": "designhard_architect",
+        "invocation": 2,
+        "outcome": "ready_for_design_review_partial"
+      },
+      {
+        "phase": "Phase 3 - Design Review",
+        "agent": "design_review",
+        "invocation": 2,
+        "outcome": "changes_requested"
+      },
+      {
+        "phase": "Phase 2 - Design Architect",
+        "agent": "designhard_architect",
+        "invocation": 3,
+        "outcome": "ready_for_design_review_partial"
+      },
+      {
+        "phase": "Phase 3 - Design Review",
+        "agent": "design_review",
+        "invocation": 3,
+        "outcome": "changes_requested"
+      }
+    ],
+    "designArchitectInvocations": 3,
+    "designReviewInvocations": 3,
+    "plannerInvocations": 0
+  },
+  "requirements": {
+    "key": "PROD-101",
+    "type": "Story",
+    "title": "Products Catalog - Design Mockups",
+    "summary": "As an Admin, I want to create, read, update, and delete (CRUD) products and categories in the back-office so that the catalog stays current.",
+    "acceptanceCriteria": [
+      {
+        "id": "AC-1",
+        "description": "Admin can add new products with Name, SKU, Description, Price, Stock Quantity, and Categories."
+      },
+      {
+        "id": "AC-2",
+        "description": "Admin can upload multiple high-resolution images per product."
+      },
+      {
+        "id": "AC-3",
+        "description": "System validates unique SKUs and prevents negative pricing."
+      },
+      {
+        "id": "AC-4",
+        "description": "Admin can soft-delete or archive products without breaking historical order data."
+      }
+    ],
+    "figma_links": [
+      "https://www.figma.com/design/zac0kH0LrNkVEoDUbyROcG/Products-Catalog?node-id=3-2&t=hTAG3dq59H1ziAwW-0"
+    ],
+    "figma_image": "images/PROD-101.jpg",
+    "assignee": "[ajay.nallanagula@company.com](mailto:ajay.nallanagula@company.com)",
+    "reporter": "[jane.doe@company.com](mailto:jane.doe@company.com)",
+    "status": "To Do",
+    "sprint": "Sprint 1",
+    "storyPoints": 8,
+    "priority": "High",
+    "labels": [
+      "frontend",
+      "admin-panel",
+      "catalog-management"
+    ],
+    "epicLink": "PROD-100"
+  },
+  "designArchitecture": null,
+  "designReview": {
+    "ticketKey": "PROD-101",
+    "componentName": "ProductsCatalog",
+    "reviewRound": 3,
+    "verdict": "changes_requested",
+    "summary": {
+      "overallAssessment": "The revised architecture resolves the undefined Product contracts and substantially improves traceability for AC-1 through AC-3. However, it still proceeds on several unresolved product-policy assumptions, notably image limits and SKU/category/currency behavior.",
+      "strengths": [
+        "Complete Product and ProductInput field contracts are now specified.",
+        "Create and update mutations include concrete validation and error states.",
+        "The image upload model supports existing images, new files, alt text, and ordering.",
+        "Archive and restore behavior remains directly traceable to AC-4 and the image."
+      ],
+      "blockerCount": 0,
+      "majorCount": 2,
+      "minorCount": 1,
+      "suggestionCount": 0,
+      "humanDecisionsRequired": 2
+    },
+    "imageVerification": {
+      "imagePath": "images/PROD-101.jpeg",
+      "imageRead": true,
+      "architectClaimsConfirmed": [
+        "The image shows the desktop products table, summary cards, tabs, filters, pagination, and archive notice.",
+        "Archived rows show the Archived status and Restore action.",
+        "No create/edit form or image-upload state is visible in the supplied raster image."
+      ],
+      "architectClaimsDisputed": [],
+      "missedElementsOrStates": [
+        "Loading, empty, and validation-error states are not visible and remain unspecified in the hierarchy.",
+        "No form, image upload, or image preview state is visible in the image."
+      ],
+      "readErrors": []
+    },
+    "acceptanceCriteriaReview": [
+      {
+        "id": "AC-1",
+        "addressedByDesign": true,
+        "architectCoverageClaimAgreed": false,
+        "comment": "The revised hierarchy and ProductInput contract now cover name, SKU, description, price, stock, categories, status, and the shared create/edit editor. The architect's unchanged `false` coverage claim is therefore too conservative."
+      },
+      {
+        "id": "AC-2",
+        "addressedByDesign": true,
+        "architectCoverageClaimAgreed": false,
+        "comment": "The design defines a reusable uploader with previews, removal, reordering, alt text, and up to 20 images. Its exact high-resolution format and size policy remains unresolved."
+      },
+      {
+        "id": "AC-3",
+        "addressedByDesign": true,
+        "architectCoverageClaimAgreed": false,
+        "comment": "The architecture now defines case-insensitive SKU uniqueness, integer-cent price storage, non-negative price and stock, and server-side duplicate/error responses."
+      },
+      {
+        "id": "AC-4",
+        "addressedByDesign": true,
+        "architectCoverageClaimAgreed": true,
+        "comment": "Dedicated archive and restore mutations and archived status behavior preserve historical product references."
+      }
+    ],
+    "adrReview": [
+      {
+        "adrId": "ADR-1",
+        "verdict": "upheld",
+        "challenge": "The separate response and mutation contracts are justified by the presence of server-owned fields and avoid sending internal metadata.",
+        "alternativeWorthConsidering": null
+      },
+      {
+        "adrId": "ADR-2",
+        "verdict": "questioned",
+        "challenge": "Minor-unit cents are technically sound, but `USD` is inferred from the image and remains an unresolved catalog-currency assumption.",
+        "alternativeWorthConsidering": null
+      },
+      {
+        "adrId": "ADR-3",
+        "verdict": "questioned",
+        "challenge": "The resolved summary versus category-ID split is consistent, but the assumption that at least one category is mandatory has not been confirmed.",
+        "alternativeWorthConsidering": null
+      },
+      {
+        "adrId": "ADR-4",
+        "verdict": "questioned",
+        "challenge": "Resolved records and ordered mutation inputs are reasonable, but the high-resolution image formats, minimum dimensions, size limits, and 20-image limit are unresolved.",
+        "alternativeWorthConsidering": null
+      },
+      {
+        "adrId": "ADR-5",
+        "verdict": "upheld",
+        "challenge": "Dedicated archive and restore mutations align with AC-4 and the image's retained-data notice.",
+        "alternativeWorthConsidering": null
+      }
+    ],
+    "findings": [
+      {
+        "id": "DR-7",
+        "severity": "major",
+        "category": "assumptions",
+        "target": "assumptions, openQuestions, propsContract[ProductInput]",
+        "challenge": "The revised design treats product-policy assumptions as settled despite several remaining open product decisions.",
+        "evidence": "`assumptions` fixes USD, at least one category, 20 images, case-insensitive SKU, and draft/image behavior; `openQuestions` still asks about category selection, currency, image limits, and status controls.",
+        "recommendation": "Identify each assumed policy explicitly and prevent planning until the human decisions affecting the mutation contract are resolved.",
+        "requiresHumanDecision": true
+      },
+      {
+        "id": "DR-8",
+        "severity": "major",
+        "category": "requirements_traceability",
+        "target": "apiContracts[Create product], apiContracts[Update product], propsContract[ProductImageInput]",
+        "challenge": "The design does not define what qualifies an uploaded image as high-resolution or how rejected file types and sizes are handled.",
+        "evidence": "AC-2 requires multiple high-resolution images; `openQuestions[0]` requests exact MIME, resolution, and file-size limits, while the contracts only say `File` and `invalid image`.",
+        "recommendation": "Establish the authoritative accepted image types, resolution or size limits, per-file limit, and aggregate behavior before implementation contracts are finalized.",
+        "requiresHumanDecision": true
+      },
+      {
+        "id": "DR-9",
+        "severity": "minor",
+        "category": "state_management",
+        "target": "stateManagement, componentHierarchy",
+        "challenge": "Loading, empty, and mutation-error UI states are not represented as explicit component-level states.",
+        "evidence": "The image itself has no loading or empty state; `stateManagement` mentions server-state caching but no corresponding table/editor/empty-state boundaries.",
+        "recommendation": "Before planning, confirm how server loading, empty results, and editor submission failures will be rendered and announced.",
+        "requiresHumanDecision": false
+      }
+    ],
+    "previousFindingsStatus": [
+      {
+        "findingId": "DR-1",
+        "status": "resolved",
+        "comment": "The revised hierarchy provides both add and edit entry points to ProductEditorDialog."
+      },
+      {
+        "findingId": "DR-2",
+        "status": "resolved",
+        "comment": "Props and event contracts are now specified across the catalog hierarchy."
+      },
+      {
+        "findingId": "DR-3",
+        "status": "partially_resolved",
+        "comment": "AC-1 through AC-3 now have much stronger field and validation contracts, but policy decisions and upload limits remain unresolved."
+      },
+      {
+        "findingId": "DR-4",
+        "status": "partially_resolved",
+        "comment": "All requested product fields and a multiple-image upload model are now specified, but the editor placement and exact upload constraints remain unresolved."
+      },
+      {
+        "findingId": "DR-5",
+        "status": "resolved",
+        "comment": "Negative prices, stock, SKU uniqueness, currency cents, and server conflict/error behavior are now concrete."
+      },
+      {
+        "findingId": "DR-6",
+        "status": "resolved",
+        "comment": "Product, ProductInput, CategorySummary, ProductImage, and ProductImageInput shapes are now defined."
+      }
+    ],
+    "reviewFeedbackForArchitect": [],
+    "humanDecisionsNeeded": [
+      "Confirm the authoritative product policies for currency, category multiplicity/mandatory selection, SKU uniqueness timing, and active/draft editor controls.",
+      "Confirm accepted image formats, minimum resolution or file dimensions, file-size limits, and the maximum number of product images."
+    ],
+    "notReviewed": [],
+    "notProduced": [
+      "replacement design",
+      "implementation code",
+      "tests",
+      "API integration logic"
+    ]
+  },
+  "implementationPlan": null,
+  "reviewHistory": [
+    {
+      "round": 1,
+      "verdict": "changes_requested",
+      "blockerCount": 0,
+      "majorCount": 3,
+      "minorCount": 0
+    },
+    {
+      "round": 2,
+      "verdict": "changes_requested",
+      "blockerCount": 0,
+      "majorCount": 3,
+      "minorCount": 0
+    },
+    {
+      "round": 3,
+      "verdict": "changes_requested",
+      "blockerCount": 0,
+      "majorCount": 2,
+      "minorCount": 1
+    }
+  ],
+  "escalation": {
+    "humanActionRequired": true,
+    "reason": "Three Design Architect invocations have reached the retry limit. The latest Design Review remains changes_requested, with major findings requiring human decisions.",
+    "humanDecisionsNeeded": [
+      "Confirm the authoritative product policies for currency, category multiplicity/mandatory selection, SKU uniqueness timing, and active/draft editor controls.",
+      "Confirm accepted image formats, minimum resolution or file dimensions, file-size limits, and the maximum number of product images."
+    ]
+  },
+  "handoff": {
+    "nextPhase": "Implementation (Phase 5)",
+    "nextPhaseAgentAvailable": false,
+    "readyForNextPhase": false,
+    "humanApprovalOfPlanRequired": false,
+    "note": "Resolve the human decisions and obtain a fresh approved design before running the Planner."
+  }
+}
